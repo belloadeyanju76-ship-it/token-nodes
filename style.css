@@ -22,34 +22,76 @@
             top: 0;
             z-index: 50;
         }
+        .crypto-header{
+            color: #ffffff;
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+        }
+
+        .marquee-wrapper{
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            white-space: nowrap;
+            z-index: 1;
+        } 
+         .marquee-content{
+            display: flex;
+            width: max-content;
+            animation: scroll 20s linear infinite;
+        }
+        .crypto-item{
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            padding: 0 25px;
+            font-family: sans-serif;
+            font-size: 1rem;
+        }
+
+        .coin-name{
+            font-weight: bold;
+            color: #e2e8f0;
+        }
+        .coin-price-up{
+            color: #10b981;
+           }
+
+         .coin-price-down{
+            color: #ef4444;
+           }
+           @keyframes scroll{
+            0%{
+                transform: translateX(5%);
+            }
+            100% { transform: translateX(-60%);
+
+            }
+           }
+
+
         .nav-container {
             max-width: 1280px;
             margin: 0 auto;
             padding: 0 16px;
-            height: 64px;
+            height: 60px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            width: 100%;
+            box-sizing: border-box;
+            font-family: sans-serif;
+         
         }
+        
         .logo {
             font-size: 1.25rem;
             font-weight: 700;
             color: #ffffff;
             letter-spacing: 0.05em;
-        }
-        .btn-join {
-            background-color: #2563eb;
-            color: white;
-            padding: 8px 20px;
-            border: none;
-            border-radius: 8px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .btn-join:hover {
-            background-color: #1d4ed8;
+            z-index: 2;
+            padding-right: 40px;
+            white-space: nowrap;
         }
 
         /* Hero Header */
@@ -89,20 +131,33 @@
         .connect-btn{
             background-color: #10201b;
             color: white;
-            padding: 20px;
+            padding:25px;
             border-radius: 10px;
             border-style: none;
             padding-left: 35px;
             padding-right: 35px;
             font-size: 20px;
+            animation: floatButton 3s ease-in-out infinite;
             border-left: 6px solid #116d50;
             margin-bottom: 50px;
             cursor: pointer;
             transition: background-color 0.35s ease, 
-            transform0.35s ease, color 0.35s ease;
+            transform0.35s ease, color 0.35s ease;        
+        }
+            @keyframes floatButton {
+                0% {
+                  transform: translateY(0px);
+                }
+                50% {
+                  transform: translateY(-10px); /* Moves up by 10 pixels */
+                }
+                100% {
+                  transform: translateY(0px); /* Returns to original position */
+                }
+              }
 
               
-        }
+
         .connect-btn:hover{
             background-color: #10201b;
             color:#116d50; 
@@ -129,6 +184,7 @@
         main h3{
             width: fit-content;
             border-radius: 6px;
+            text-align: center;
         }
 
         .grid {
@@ -136,13 +192,8 @@
             grid-template-columns: 1fr;
             gap: 24px;
             transition: background-color 0.35s ease, 
-            transform0.35s ease, color 0.35s ease;
+            transform0.35s ease, color 0.35s ease;  
         }
-        .grid :hover{
-            background-color: #60A5FA;
-            color:#60A5FA;
-         }
-
         .dist{
             margin-top: 20px;
             margin-bottom: 40px;
@@ -173,6 +224,7 @@
             border-style: none;
             padding-left: 20px;
             padding-right: 20px;
+            cursor: pointer;
         }
         .get-started:hover{
             transform: scale(1.02);
@@ -236,7 +288,7 @@ footer p{
             border-radius: 12px;
             border: 1px solid rgba(55, 65, 81, 0.5);
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.3s;
         }
         .card:hover {
             background-color: #1f2937;
@@ -244,25 +296,24 @@ footer p{
         }
         .card-icon {
             font-size: 1.875rem;
-            margin-bottom: 16px;
+            margin-bottom: 15px;
         }
+
+        .action-card {
+            border-left: 10px solid #2272d3;
+          }
+
         .card h3 {
             font-size: 1.125rem;
             font-weight: 700;
             color: #ffffff;
             margin-bottom: 4px;
+            text-align: center;
         }
-        .badge {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 2px 10px;
-            border-radius: 9999px;
-            border: 1px solid rgba(30, 58, 138, 0.5);
-            background-color: rgba(30, 58, 138, 0.4);
-            color: #60a5fa;
-        }
-
+        .action-card:hover h3 {
+            color:  #60A5FA;
+          }
+          
         /* Modal Overlay & Box */
         .modal-overlay {
             position: fixed;
@@ -322,6 +373,10 @@ footer p{
             font-weight: 700;
             color: #ffffff;
             margin-bottom: 8px;
+        }
+
+        .modal-box h3:hover{
+            color: #2563Eb;
         }
         .modal-box p {
             color: #9ca3af;
